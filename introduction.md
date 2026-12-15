@@ -5,9 +5,9 @@ title: Introduction
 
 # Areforge
 
-Areforge is a **self-hosted AI code-review service** for GitLab and GitHub. On every push to a merge request or pull request it reviews the diff **file by file**, posts **inline comments on the changed line**, writes a **summary note** (coverage, comment count, an advisory PR Risk score 0–100), and records the run in the app.
+Areforge is a **hosted AI code-review service** for GitLab and GitHub. It connects to GitLab Cloud, self-managed GitLab, and GitHub. On every push to a merge request or pull request it reviews the diff **file by file**, posts **inline comments on the changed line**, writes a **summary note** (coverage, comment count, an advisory PR Risk score 0–100), and records the run in the app.
 
-The service runs on your infrastructure. Diffs and comments stay on your network. The only outbound call is to the model gateway you configure.
+Areforge itself is hosted by us. A self-managed GitLab keeps the Git host in your environment, while review requests are processed by the hosted Areforge service.
 
 ## How to use this documentation
 
@@ -37,7 +37,7 @@ Home, repository reviews (with the stored diff and comments), KPIs and cost, the
 
 ## Still on the roadmap
 
-An IDE extension, a CLI, built-in SAST, and auto-fix. Self-serve checkout is not wired; access and billing are arranged with you.
+An IDE extension, a CLI, built-in SAST, and auto-fix. Billing integration is being prepared; public plan prices, credit rates, and the purchasable catalog are not published yet, so pilot access and terms are arranged with you.
 
 ## Next
 

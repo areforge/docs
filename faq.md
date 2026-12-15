@@ -6,7 +6,7 @@ title: FAQ
 
 ## Does our code leave our network?
 
-The service runs on your own infrastructure. Diffs, comments, and history stay in your database. The only outbound call is to a language model, and choosing the gateway and the model is up to you. See [Data governance](./security.md).
+Areforge is hosted by us, so review requests are processed by the hosted service. Your GitLab can be self-managed, but that does not make Areforge self-hosted. See [Data governance](./security.md) for the current service boundary.
 
 ## If AI writes the code and already knows our conventions, what is this service for?
 
@@ -18,7 +18,7 @@ No, and it is not meant to. The goal is a first-pass layer before the MR reaches
 
 ## Does it work with GitHub?
 
-Yes. GitLab and GitHub are both first-class paths; the CI snippet for each is generated when you register the repository. The primary path of the product is still self-hosted GitLab, because that is what most of the target teams run.
+Yes. Areforge connects to GitHub, GitLab Cloud, and self-managed GitLab. The review service itself is hosted by Areforge.
 
 ## Is there Persian output?
 
@@ -30,7 +30,7 @@ Several filter layers before anything reaches the model, plus optional per-file 
 
 ## Do you support local payment and official invoices?
 
-The commercial model is built for this market: payment in local currency with a domestic invoice. Self-serve checkout is not wired yet; access and billing are arranged with you directly.
+The billing foundation supports individual and organization plans, included prepaid credits, explicit fixed credit bundles, and domestic or supported international currencies. The public catalog, prices, usage rates, and invoice terms are still being validated in the pilot, so there is no public checkout catalog yet.
 
 ## How long does setup take?
 

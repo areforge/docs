@@ -4,11 +4,11 @@ title: Data governance
 
 # Data governance
 
-For banks, government bodies, and any team that cannot hand its business logic to a foreign SaaS, this is the core difference.
+This page describes the service boundary for teams connecting GitLab Cloud, self-managed GitLab, or GitHub to hosted Areforge.
 
-## Where code lives
+## Where review requests are processed
 
-The service runs on the infrastructure and database you already operate. Diffs, comments, and history stay in your database. The only outbound call is to the **model gateway you configured**.
+Areforge itself is hosted by Areforge. A self-managed GitLab keeps the Git host in your environment, but review requests and the data needed to produce review results are processed by the hosted Areforge service. Do not treat connecting self-managed GitLab as deploying Areforge inside your network.
 
 ## Tokens
 
@@ -31,7 +31,7 @@ The model-call limit is shared across workers, so one large MR cannot put your m
 
 ## Audit trail
 
-Every request, file run, and comment is recorded. The app review page is the stored diff plus the comments that were posted — proof that the review happened, not only better code.
+Every request, file run, and comment is recorded by the service. The app review page presents the stored diff plus the comments that were posted — proof that the review happened, not only better code.
 
 ## Access control
 
@@ -39,4 +39,4 @@ See [Roles](./app/roles.md). Individual developer insights are owner-only and fo
 
 ## What is not here yet
 
-Self-serve billing, step-up OTP for credential rotation, and an audit log UI for membership changes. Access and billing are arranged with you.
+Public plan prices, credit rates, invoice terms, step-up OTP for credential rotation, and an audit log UI for membership changes are not finalized. Billing checkout foundations are in place; pilot access and commercial terms are arranged with you.

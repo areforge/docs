@@ -4,7 +4,7 @@ title: GitHub
 
 # Connect GitHub
 
-GitHub is a first-class path. The primary product path is still self-hosted GitLab, because that is what most of the target teams run — GitHub is fully supported.
+GitHub is a first-class path alongside GitLab Cloud and self-managed GitLab. Areforge itself is hosted by Areforge.
 
 ## Register the repository
 
