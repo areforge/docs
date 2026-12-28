@@ -24,17 +24,25 @@ Yes. Areforge connects to GitHub, GitLab Cloud, and self-managed GitLab. The rev
 
 Yes. Review language is set at organization or repository scope, or in YAML. English is the default; Persian output works.
 
-## How is runaway token cost prevented?
+## Do I need to choose a model or manage tokens?
 
-Several filter layers before anything reaches the model, plus optional per-file model selection: sensitive files get the strong model and tiny diffs get the cheap one. A retry does not re-spend tokens on a file that already produced a result. Real usage per run, broken down by model, is in the app dashboard. See [Cost and model routing](./configuration/cost-and-models.md).
+No. Areforge manages model selection and execution behind the scenes. Customer credit usage is based on files that complete Review successfully; model-use details do not define your plan charge. Technical processing details are in [Review usage and processing details](./configuration/cost-and-models.md).
 
-## Do you support local payment and official invoices?
+## What is different between Essential and Advanced?
 
-The billing foundation supports individual and organization plans, included prepaid credits, explicit fixed credit bundles, and domestic or supported international currencies. The public catalog, prices, usage rates, and invoice terms are still being validated in the pilot, so there is no public checkout catalog yet.
+Essential covers 25 successful files per increment, up to 3 advisory checks, and context from up to 5 linked repositories per Review. Advanced covers 50 files, up to 5 checks, and context from up to 10 linked repositories, and adds Change Impact.
+
+## How are credits used?
+
+Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped and failed files do not count. Checks, linked-repository context, Change Impact, and eligible sequence diagrams do not use separate customer credits. Prepaid credit commitments fund usage separately from the tier. Public prices, commitment sizes, and self-service checkout are not published; pilot access and terms are arranged directly.
+
+## Is Free or free access for public repositories active?
+
+No. Free is shown as a future option and cannot be activated today. There is no active trial or public-repository access program in the MVP. Any future funded access program will keep its quota and cost budget separate from purchased credits.
 
 ## How long does setup take?
 
-You register the repository, get a CI token and a ready snippet, and drop it into your pipeline. That path is designed to be self-service and under 15 minutes — once you have access to the service. [Quickstart](./getting-started.md).
+Register the repository, get its CI token and snippet, and add the job to your pipeline. Pilot access is currently arranged directly. [Quickstart](./getting-started.md).
 
 ## Is there an IDE extension or a CLI?
 

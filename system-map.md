@@ -25,6 +25,8 @@ If any check fails, the review still completes. There is simply no diagram on th
 
 The diagram is valid Mermaid `sequenceDiagram` syntax, posted on the MR summary (collapsed) and stored with that review. Participants are limited to actors evidenced by the diff (about eight at most).
 
+An eligible diagram is included in the same Review and does not consume a separate customer credit. The diagram agent can make an additional model call; its usage is included in Areforge's internal cost analysis.
+
 ## How the system map is built
 
 Each generated sequence is parsed and folded into the repository graph. No extra model call: participants become nodes, messages become edges.

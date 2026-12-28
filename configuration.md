@@ -56,7 +56,7 @@ review:
 | `custom_guidance` | empty | **union** (org, then repo, then YAML, joined with a blank line) |
 | `min_lines_threshold` | `8` | replace — skip a file whose diff is smaller than this |
 | `max_total_lines_per_file` | `1500` | replace |
-| `trivial_max_changed_lines` | `10` | replace — cheap model tier for a small, non-sensitive diff |
+| `trivial_max_changed_lines` | `10` | replace — internal processing tier for a small, non-sensitive diff |
 | `large_change_lines` | `300` | replace — PR Risk “large change” signal |
 
 `path_instructions` items are `{path, instructions}`. `path` is a glob matched with `fnmatch` against the file path. `instructions` is at most 2000 characters.
@@ -77,7 +77,7 @@ Custom guidance and path instructions cannot override the reviewer’s hard prin
 
 These stay at the schema default so a repository cannot uncap spend or fragment the dashboard rollup:
 
-- Max files reviewed per run (`25`)
+- Max files reviewed per run (plan limit: `25` for Essential, `50` for Advanced; current service cap: `50`)
 - High-risk PR Risk threshold (`60`)
 
 Sequence-diagram **volume** (at least two reviewed files and a minimum changed-line total) is an instance tuning knob, not a per-repo setting. See [Sequence diagrams and the system map](./system-map.md).
@@ -94,4 +94,4 @@ Repository or organization → review settings. The same field names as the YAML
 
 A personal repository has no organization layer to inherit from.
 
-Token cost and model tiers: [Cost and model routing](./configuration/cost-and-models.md).
+Review usage and internal model processing: [Review usage and processing details](./configuration/cost-and-models.md).

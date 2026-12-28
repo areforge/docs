@@ -22,7 +22,7 @@ Areforge fetches the diff from the git host with the **repository access token**
 - Diffs below the minimum-lines threshold (default 8)
 - Files whose rendered diff is larger than the per-file cap (default 1500 lines)
 
-The remaining files are ordered **largest diff first**. If the run would exceed the instance cap (default 25 files), the overflow is skipped and flagged for manual review.
+The remaining files are ordered **largest diff first**. Essential supports up to 25 files per increment and Advanced up to 50. Files above the current plan or technical cap are skipped and flagged for manual review.
 
 ## 3. Every file is an independent review
 
@@ -30,7 +30,7 @@ Each remaining file is its own job in one batch, running in parallel. A failure 
 
 The model sees only the changed hunks, plus the MR title and a short description. Output is constrained to a structured schema: line, severity, category, body. Empty findings are allowed — filler comments are forbidden.
 
-If the instance has per-file model selection enabled, sensitive paths get the strong tier, tiny non-sensitive diffs get the cheap tier, and everything else the default. Details: [Cost and model routing](./configuration/cost-and-models.md).
+Review processing and model selection are managed by the service. Customers choose the Review tier and its capabilities, not a model for each file. Technical processing details are in [Review usage and processing details](./configuration/cost-and-models.md).
 
 ## 4. Comments on the exact line, plus a risk score
 
@@ -41,13 +41,21 @@ At the end, one summary note on the MR:
 - Files reviewed and comments posted
 - Advisory **PR Risk** 0–100, with the top reasons
 - Skipped files (collapsed)
+- Advisory pre-merge check results
+- Change Impact on Advanced
 - A sequence diagram, only when several components actually interact
 
-The same run is stored in the app: the diff, the comments, token usage per file, and the risk score.
+The same run is stored in the app: the diff, comments, checks, available impact details, and risk score.
+
+## Usage and billing
+
+The MVP has two active tiers: Essential (25 files per increment, up to 3 checks, and up to 5 linked repositories per Review) and Advanced (50 files per increment, up to 5 checks, up to 10 linked repositories, and Change Impact). Reviews use prepaid credit commitments kept separate from the tier. Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped files and failed reviews do not count. If only some files succeed, only those files count. Checks, linked context, Change Impact, and eligible sequence diagrams do not use separate customer credits. An eligible diagram may need an additional model call, which is included in Areforge's internal cost analysis. Public prices and commitment sizes are not published; pilot access is arranged directly.
 
 ## A second push on the same MR
 
-A new `head_sha` queues a **new** review. The same finding is not posted twice on that MR: comments carry a fingerprint, so a rephrased repeat is dropped. An interrupted run resumes without sending files that already produced a result back to the model.
+A new `head_sha` creates a **new increment**. The first run reviews the full MR diff. After that, Areforge compares the new head with the latest completed review and sends only the changed diff since that review. If several pushes arrive while a review is running, their requests run in order; an outdated queued head is skipped before AI work or credit reservation.
+
+Each successfully reviewed file in the increment is counted once. A file changed again in a later increment can count again because it has a new diff. A retry of the same head is different: saved file results are reused and are not sent to the model again. The same finding is not posted twice on that MR: comments carry a fingerprint, so a rephrased repeat is dropped.
 
 ## What you will not see
 

@@ -27,7 +27,7 @@ YAML is read from the **base** branch, so a pull request cannot weaken its own r
 
 ## Rate limit
 
-The model-call limit is shared across workers, so one large MR cannot put your model account under pressure. The per-run file cap (default 25) is instance-wide for the same reason.
+The model-call limit is shared across workers. The file cap follows the selected plan: 25 files per increment for Essential and 50 for Advanced, with a current service maximum of 50 files in one Review.
 
 ## Audit trail
 
@@ -39,4 +39,4 @@ See [Roles](./app/roles.md). Individual developer insights are owner-only and fo
 
 ## What is not here yet
 
-Public plan prices, credit rates, invoice terms, step-up OTP for credential rotation, and an audit log UI for membership changes are not finalized. Billing checkout foundations are in place; pilot access and commercial terms are arranged with you.
+Public prices and credit commitment sizes, self-service checkout, invoice terms, step-up OTP for credential rotation, and an audit log UI for membership changes are not finalized. The MVP has Essential and Advanced Code Review tiers, funded by prepaid credit commitments kept separate from the tier. Essential uses 1 credit per 25 successful files; Advanced uses 3 per 50. Skipped and failed files do not count. There is no active Free, trial, or public-repository access program. Any future funded access program will keep its quota and cost budget separate from purchased credits. Pilot access and commercial terms are arranged directly.

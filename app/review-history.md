@@ -18,7 +18,7 @@ Empty is normal until the first CI `POST` succeeds. If it has been a while: the 
 
 ## One merge request
 
-`/{locale}/repositories/{identifier}/reviews/{mr}` is the timeline of every review on that MR (oldest first), because a second push creates a new request.
+`/{locale}/repositories/{identifier}/reviews/{mr}` is the timeline of every review on that MR (oldest first), because each pushed head creates a new request. The first request stores the full diff; later requests store the diff since the latest completed Review.
 
 Open a run to see:
 

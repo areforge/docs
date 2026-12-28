@@ -35,13 +35,13 @@ All time, or 7 / 30 / 90 days.
 | Comment categories | What the comments are about. Bars are against the largest category, not the total |
 | Severity mix | Critical / warning / suggestion / nit |
 | Merge request risk | Average PR Risk (scored requests only), and high-risk count (default bar 60) |
-| Cost analysis | Total cost, estimated engineering time saved, ROI, average tokens per MR, price per 1,000 tokens, cost by model |
+| Cost analysis | Internal model cost, estimated engineering time saved, ROI, and cost by model |
 
 Coverage skipped files include ignore matches, tiny diffs, oversized files, and the per-run cap. A low coverage number on a lockfile-heavy MR is expected.
 
 ## Cost
 
-See [Cost and model routing](../configuration/cost-and-models.md). If a model has no configured price, its tokens are omitted from the total and the UI says the real cost is higher.
+Customer billing uses successful files under the selected tier, not tokens. Technical token and model metrics remain available for operational cost analysis. See [Review usage and processing details](../configuration/cost-and-models.md). If a model has no configured price, its usage is omitted from internal cost totals and the UI says the real cost is higher.
 
 ## Individual insights
 

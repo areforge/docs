@@ -1,10 +1,21 @@
 ---
-title: Cost and model routing
+title: Review usage and processing details
 ---
 
-# Cost and model routing
+# Review usage and processing details
 
-Token cost is controlled in layers **before** a file reaches the model, then recorded after. SaaS competitors bill per seat; here the filters are in your configuration and every run reports what it spent.
+Customers choose a Review tier and see usage as successfully reviewed files. Areforge manages model selection and processing internally; a customer does not choose a model per file. This page documents technical details and the model-usage metrics available in the app, not the customer billing unit.
+
+## Customer usage
+
+| Tier | Successful files per increment | Credit use |
+|---|---:|---:|
+| Essential | 25 | 1 credit |
+| Advanced | 50 | 3 credits |
+
+Skipped files and failed reviews do not count. The current technical cap is 50 files per Review, so a 50-file Review uses 2 credits on Essential. Checks, linked-repository context, Change Impact, and eligible sequence diagrams use no separate customer credits.
+
+## Review file limits
 
 ## Filters before the model
 
@@ -14,14 +25,14 @@ Token cost is controlled in layers **before** a file reaches the model, then rec
 | Include patterns | empty (all files) | A non-empty allowlist **narrows** the set |
 | Minimum changed lines | 8 | Smaller diffs are skipped |
 | Max lines per file | 1500 | Oversized / generated files are skipped |
-| Max files per run | 25 | Largest diffs first; overflow is skipped. Instance-wide — a repository cannot raise this |
+| Max files per run | 25 Essential / 50 Advanced | Largest diffs first; overflow above the applicable plan or technical cap is skipped |
 | Retry | — | A file that already produced a result is not sent again |
 
 All of these except the file cap are [review settings or YAML](../configuration.md).
 
-## Per-file model tier
+## Internal model selection
 
-When model selection is enabled on the instance, each file is assigned a **tier**:
+When per-file model selection is enabled, Areforge assigns each file an internal processing **tier**:
 
 | Tier | When | Typical model |
 |---|---|---|
@@ -29,13 +40,13 @@ When model selection is enabled on the instance, each file is assigned a **tier*
 | Cheap | Non-sensitive, and changed lines ≤ `trivial_max_changed_lines` (default 10) | haiku-class |
 | Default | Everything else | sonnet-class |
 
-Sensitive always wins over trivial. The concrete model IDs are instance settings. A repository cannot pick a model; it can only add sensitive globs and tune the trivial-line ceiling.
+Sensitive always wins over trivial. The concrete model IDs are instance settings. Customers do not select a model; repository settings can only add sensitive globs and tune the trivial-line ceiling.
 
 When selection is disabled, every file uses the default tier.
 
 ## What is recorded
 
-For each reviewed file Areforge stores input tokens, output tokens, and the model that served. Repository [insights](../app/insights.md) roll that up:
+For operational transparency, Areforge records input tokens, output tokens, and the model used for each reviewed file. Repository [insights](../app/insights.md) can roll those up:
 
 - Tokens in / out
 - Cost by model (from instance prices)
@@ -44,7 +55,7 @@ For each reviewed file Areforge stores input tokens, output tokens, and the mode
 
 If a model has no configured price, its tokens are left out of the total and the UI says so — the real cost is then higher than the figure shown.
 
-## ROI framework
+## Internal cost analysis
 
 These numbers are filled in from your own project: real provider usage, MR count, and your team’s hourly rate. Areforge does not invent them.
 
