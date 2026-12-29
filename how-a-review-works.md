@@ -19,10 +19,10 @@ Areforge fetches the diff from the git host with the **repository access token**
 - Deleted files
 - Ignore-pattern matches (locks, minified, `vendor/`, `node_modules/`, `dist/`, `build/`, migrations, snaps, SVGs — plus anything you add)
 - Include-pattern misses, when an allowlist is set
-- Diffs below the minimum-lines threshold (default 8)
+- Ordinary diffs below the minimum-lines threshold (default 1 changed line). Sensitive and contract paths also bypass a higher custom threshold.
 - Files whose rendered diff is larger than the per-file cap (default 1500 lines)
 
-The remaining files are ordered **largest diff first**. Essential supports up to 25 files per increment and Advanced up to 50. Files above the current plan or technical cap are skipped and flagged for manual review.
+Sensitive and contract paths are selected first, using built-in path rules and your effective `sensitive_patterns`. Both old and new paths are considered on renames. Within each priority group, larger diffs come first, with path order breaking ties. Excludes and size limits still apply. Files with no text changes are skipped. A rendered per-file diff over the 1,500-line cap is skipped entirely and flagged for manual review. The technical cap is 50 files for both tiers. Essential bills in increments of 25 successful files and Advanced in increments of 50. Sensitive files beyond capacity are explicitly flagged for manual review. Path rules are heuristics and can miss risks in ordinary-looking files.
 
 ## 3. Every file is an independent review
 

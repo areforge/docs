@@ -36,7 +36,7 @@ review:
   path_instructions:
     - path: 'app/Http/Controllers/**'
       instructions: Flag missing authorization on every write action.
-  min_lines_threshold: 8
+  min_lines_threshold: 1
 ```
 
 `language` is a free-form prompt string (max 50 characters), not a locale enum. English is the default. Persian works.
@@ -54,10 +54,10 @@ review:
 | `test_patterns` | `*/tests/*`, `*Test.php`, `*.test.*`, `*.spec.*`, `*_test.*` | **union** |
 | `path_instructions` | `[]` | **union** (org, then repo, then YAML) |
 | `custom_guidance` | empty | **union** (org, then repo, then YAML, joined with a blank line) |
-| `min_lines_threshold` | `8` | replace — skip a file whose diff is smaller than this |
-| `max_total_lines_per_file` | `1500` | replace |
-| `trivial_max_changed_lines` | `10` | replace — internal processing tier for a small, non-sensitive diff |
-| `large_change_lines` | `300` | replace — PR Risk “large change” signal |
+| `min_lines_threshold` | `1` | replace — by default every text-changing file is eligible; a higher value skips smaller ordinary diffs, while sensitive and contract paths bypass it |
+| `max_total_lines_per_file` | `1500` | replace — a rendered diff over this per-file cap is skipped entirely and flagged for manual review |
+| `trivial_max_changed_lines` | `10` | advanced YAML/API setting — affects internal model routing only when model selection is enabled; it does not change file coverage or customer credit usage |
+| `large_change_lines` | `300` | advanced YAML/API setting — changes the advisory PR Risk signal only, not file coverage or customer credit usage |
 
 `path_instructions` items are `{path, instructions}`. `path` is a glob matched with `fnmatch` against the file path. `instructions` is at most 2000 characters.
 

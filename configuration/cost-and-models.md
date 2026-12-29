@@ -23,9 +23,9 @@ Skipped files and failed reviews do not count. The current technical cap is 50 f
 |---|---|---|
 | Ignore patterns | locks, minified, vendor, node_modules, dist, build, migrations, svg, snapshots | Matching files never reach the model |
 | Include patterns | empty (all files) | A non-empty allowlist **narrows** the set |
-| Minimum changed lines | 8 | Smaller diffs are skipped |
-| Max lines per file | 1500 | Oversized / generated files are skipped |
-| Max files per run | 25 Essential / 50 Advanced | Largest diffs first; overflow above the applicable plan or technical cap is skipped |
+| Minimum changed lines | 1 | Every text-changing file is eligible by default; a higher custom threshold skips smaller ordinary diffs, while sensitive and contract paths bypass it |
+| Max diff lines per file | 1500 | A rendered diff over the cap is skipped entirely and flagged for manual review |
+| Max files per run | 50 for both tiers | Sensitive and contract files first, then larger diffs; overflow is flagged for manual review. The Essential 25-file and Advanced 50-file values are billing increments, not per-run caps |
 | Retry | — | A file that already produced a result is not sent again |
 
 All of these except the file cap are [review settings or YAML](../configuration.md).
@@ -40,7 +40,7 @@ When per-file model selection is enabled, Areforge assigns each file an internal
 | Cheap | Non-sensitive, and changed lines ≤ `trivial_max_changed_lines` (default 10) | haiku-class |
 | Default | Everything else | sonnet-class |
 
-Sensitive always wins over trivial. The concrete model IDs are instance settings. Customers do not select a model; repository settings can only add sensitive globs and tune the trivial-line ceiling.
+Sensitive always wins over trivial. The concrete model IDs are instance settings. Customers do not select a model. The trivial-line ceiling remains available through advanced YAML/API configuration and is not shown in the standard App settings.
 
 When selection is disabled, every file uses the default tier.
 
