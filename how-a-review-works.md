@@ -42,14 +42,15 @@ At the end, one summary note on the MR:
 - Advisory **PR Risk** 0–100, with the top reasons
 - Skipped files (collapsed)
 - Advisory pre-merge check results
-- Change Impact on Advanced
+- Change Impact, focused Security Review, and Database Review on Advanced when relevant to the MR
+- Security Architecture and Blast Radius when the changed paths and available evidence support them
 - A sequence diagram, only when several components actually interact
 
 The same run is stored in the app: the diff, comments, checks, available impact details, and risk score.
 
 ## Usage and billing
 
-The MVP has two active tiers: Essential (25 files per increment, up to 3 checks, and up to 5 linked repositories per Review) and Advanced (50 files per increment, up to 5 checks, up to 10 linked repositories, and Change Impact). Reviews use prepaid credit commitments kept separate from the tier. Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped files and failed reviews do not count. If only some files succeed, only those files count. Checks, linked context, Change Impact, and eligible sequence diagrams do not use separate customer credits. An eligible diagram may need an additional model call, which is included in Areforge's internal cost analysis. Public prices and commitment sizes are not published; pilot access is arranged directly.
+The MVP has two active tiers: Essential (25 files per increment, up to 3 checks, and up to 5 linked repositories per Review) and Advanced (50 files per increment, up to 5 checks, up to 10 linked repositories, Change Impact, focused Security Review, and Database Review for relevant MR changes). Security Architecture and Blast Radius are included when relevant evidence is available. Reviews use prepaid credit commitments kept separate from the tier. Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped files and failed reviews do not count. If only some files succeed, only those files count. Checks, linked context, Change Impact, database/security analyses, optional Security Gate status publication, and eligible sequence diagrams do not use separate customer credits. An eligible diagram or analysis may need an additional model call, which is included in Areforge's internal cost analysis. Public prices and commitment sizes are not published; pilot access is arranged directly.
 
 ## A second push on the same MR
 

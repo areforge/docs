@@ -30,11 +30,19 @@ No. Areforge manages model selection and execution behind the scenes. Customer c
 
 ## What is different between Essential and Advanced?
 
-Essential covers 25 successful files per increment, up to 3 advisory checks, and context from up to 5 linked repositories per Review. Advanced covers 50 files, up to 5 checks, and context from up to 10 linked repositories, and adds Change Impact.
+Essential covers 25 successful files per increment, up to 3 advisory checks, and context from up to 5 linked repositories per Review. Advanced covers 50 files, up to 5 checks, and context from up to 10 linked repositories, and adds Change Impact, focused Security Review, and Database Review for relevant MR changes. Security Architecture and Blast Radius are included when evidence is available.
 
 ## How are credits used?
 
-Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped and failed files do not count. Checks, linked-repository context, Change Impact, and eligible sequence diagrams do not use separate customer credits. Prepaid credit commitments fund usage separately from the tier. Public prices, commitment sizes, and self-service checkout are not published; pilot access and terms are arranged directly.
+Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped and failed files do not count. Checks, linked-repository context, Change Impact, database/security analyses, optional Security Gate status publication, and eligible sequence diagrams do not use separate customer credits. Prepaid credit commitments fund usage separately from the tier. Public prices, commitment sizes, and self-service checkout are not published; pilot access and terms are arranged directly.
+
+## Does Deep Scan already scan the whole repository?
+
+No. The current Deep Scan page is a read-only preflight preview showing a selected ref, resolved SHA, file count, and coverage state. It does not analyze files or produce security findings. A ready preview is not evidence that a repository is secure.
+
+## Does Security Gate automatically block merge?
+
+No. Areforge can optionally publish the gate result to a GitHub commit status or a GitLab External Status Check. A project administrator must separately configure the provider's required-status setting if they want it to block merge. GitLab External Status Checks require GitLab Ultimate and a callback URL reachable from the GitLab server. See the [GitLab setup guide](./setup/gitlab.md#optional-security-gate-status) or [GitHub setup guide](./setup/github.md#optional-security-gate-status).
 
 ## Is Free or free access for public repositories active?
 

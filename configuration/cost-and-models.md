@@ -13,7 +13,7 @@ Customers choose a Review tier and see usage as successfully reviewed files. Are
 | Essential | 25 | 1 credit |
 | Advanced | 50 | 3 credits |
 
-Skipped files and failed reviews do not count. The current technical cap is 50 files per Review, so a 50-file Review uses 2 credits on Essential. Checks, linked-repository context, Change Impact, and eligible sequence diagrams use no separate customer credits.
+Skipped files and failed reviews do not count. The current technical cap is 50 files per Review, so a 50-file Review uses 2 credits on Essential. Checks, linked-repository context, Change Impact, Advanced Database and Security Review, optional Security Gate status publication, and eligible sequence diagrams use no separate customer credits. These analyses can add internal AI processing cost, which Areforge tracks separately from customer credit usage.
 
 ## Review file limits
 

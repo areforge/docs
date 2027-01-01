@@ -5,7 +5,7 @@ title: Introduction
 
 # Areforge
 
-Areforge is a **hosted code-review service** for GitLab and GitHub. It connects to GitLab Cloud, self-managed GitLab, and GitHub. On a merge-request or pull-request update it reviews changed files, posts **inline findings on changed lines**, adds an **advisory PR Risk summary and pre-merge checks**, and records the run in the app. Advanced also includes **Change Impact** to help teams understand affected areas and focus testing.
+Areforge is a **hosted code-review service** for GitLab and GitHub. It connects to GitLab Cloud, self-managed GitLab, and GitHub. On a merge-request or pull-request update it reviews changed files, posts **inline findings on changed lines**, adds an **advisory PR Risk summary and pre-merge checks**, and records the run in the app. Advanced also includes **Change Impact**, focused **Security Review**, **Database Review** for relevant changes, and Security Architecture / Blast Radius when the changed paths provide useful evidence.
 
 Areforge itself is hosted by us. A self-managed GitLab keeps the Git host in your environment, while review requests are processed by the hosted Areforge service.
 
@@ -37,9 +37,9 @@ Home, repository reviews (with the stored diff and comments), KPIs and cost, the
 
 ## Access and billing in the MVP
 
-The MVP has two active Code Review tiers. **Essential** covers 25 successful files per increment, up to 3 advisory pre-merge checks, and context from up to 5 linked repositories per Review. **Advanced** covers 50 successful files per increment, up to 5 checks, context from up to 10 linked repositories, and Change Impact. Individual and organization accounts are billing ownership scopes; a billing account's tier controls capabilities and limits.
+The MVP has two active Code Review tiers. **Essential** covers 25 successful files per increment, up to 3 advisory pre-merge checks, and context from up to 5 linked repositories per Review. **Advanced** covers 50 successful files per increment, up to 5 checks, context from up to 10 linked repositories, Change Impact, focused Security Review, and Database Review for relevant MR changes. Security Architecture and Blast Radius run when relevant evidence is available. Individual and organization accounts are billing ownership scopes; a billing account's tier controls capabilities and limits.
 
-Usage is funded by prepaid credit commitments kept separate from the tier. Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped and failed files do not count. The current technical cap is 50 files per Review, so a 50-file Review uses 2 credits on Essential. Checks, linked-repository context, Change Impact, and eligible sequence diagrams use no separate customer credits.
+Usage is funded by prepaid credit commitments kept separate from the tier. Essential uses 1 credit per 25 successfully reviewed files; Advanced uses 3 credits per 50. Skipped and failed files do not count. The current technical cap is 50 files per Review, so a 50-file Review uses 2 credits on Essential. Checks, linked-repository context, Change Impact, database/security analyses, optional Security Gate status publication, and eligible sequence diagrams use no separate customer credits. Deep Scan is not an active repository-wide scan; the current App page is only a read-only preview.
 
 Public prices and commitment sizes are not published, and self-service checkout is not open; pilot access and terms are arranged directly. Free is shown as a future option but is inactive. There is no active trial or public-repository offer. Future funded programs may grant limited access separately from purchased credits.
 

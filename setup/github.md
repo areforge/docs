@@ -63,3 +63,11 @@ Use the snippet from the app, not this example. The generated GitHub snippet doe
 ## After the POST
 
 Areforge fetches the pull request and the diff with the **access token**, reviews each file, and posts comments with that same token. The CI token only authorizes the `POST`.
+
+## Optional Security Gate status
+
+Areforge can publish the Security Gate result as a GitHub **commit status** on the exact commit reviewed by the MR/PR. This is separate from the CI workflow above: it does not create a GitHub Actions run or change branch protection.
+
+In the repository's Review settings in Areforge, enable **Publish status in git provider**. Areforge uses the repository access token already stored for this repository and publishes the context `areforge/security-gate`. The token needs permission to write commit statuses. Run a test Review and confirm that the status is attached to the source commit.
+
+To require the status before merge, a repository administrator must separately add `areforge/security-gate` to the required status checks for the target branch in branch protection or a ruleset. Areforge does not change these merge rules. See GitHub's [commit status API](https://docs.github.com/en/rest/commits/statuses) and [protected branches guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
